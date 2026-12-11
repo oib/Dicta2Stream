@@ -182,11 +182,8 @@ async def generic_exception_handler(request: FastAPIRequest, exc: Exception):
 from .register import router as register_router
 from .magic import router as magic_router
 from .upload import router as upload_router
-from .streams import router as streams_router
 
 from .auth_router import router as auth_router
-
-app.include_router(streams_router)
 
 from .list_streams import router as list_streams_router
 from .account_router import router as account_router

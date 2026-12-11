@@ -13,7 +13,7 @@ from .models import UploadLog, UserQuota, User, PublicStream
 from sqlalchemy import select, or_
 from .database import get_db
 
-limiter = Limiter(key_func=get_remote_address)
+limiter = Limiter(key_func=get_remote_address, storage_uri="redis://localhost:6379/1")
 router = APIRouter()
 #   # Not needed for SlowAPI ≥0.1.5
 DATA_ROOT = Path("./data")

@@ -3,7 +3,7 @@
 from fastapi import APIRouter, Request, Depends
 from fastapi.responses import StreamingResponse, Response
 from sqlalchemy.orm import Session
-from sqlalchemy import select
+from sqlmodel import select
 from .models import PublicStream
 from .database import get_db
 from pathlib import Path

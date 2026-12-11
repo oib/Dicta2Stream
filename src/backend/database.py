@@ -2,11 +2,29 @@
 
 from sqlmodel import create_engine, Session, SQLModel
 from contextlib import contextmanager
+from pathlib import Path
+from dotenv import dotenv_values
 import os
 
 # Debug messages disabled
 
-POSTGRES_URL = os.getenv("DATABASE_URL", "postgresql://username:password@localhost:5432/dictastream")
+
+def _app_env_value(key: str):
+    env_path = Path(__file__).resolve().parents[2] / ".env"
+    if not env_path.is_file():
+        return None
+    return dotenv_values(env_path).get(key)
+
+
+POSTGRES_URL = (
+    os.getenv("D2S_DATABASE_URL")
+    or _app_env_value("D2S_DATABASE_URL")
+    or os.getenv("DATABASE_URL")
+    or _app_env_value("DATABASE_URL")
+)
+if not POSTGRES_URL:
+    raise RuntimeError("Database URL is not configured")
+
 engine = create_engine(
     POSTGRES_URL,
     echo=False,
