@@ -17,8 +17,9 @@ os.environ["DATABASE_URL"] = "sqlite:///./test.db"
 os.environ["ADMIN_SECRET"] = "test-admin-secret"
 os.environ["DEBUG"] = "0"
 
-from sqlmodel import SQLModel, Session, create_engine
+from sqlmodel import Session, create_engine
 from starlette.testclient import TestClient
+from src.backend.models import DictaBase
 
 
 # --- Test database engine (SQLite in-memory) ---
@@ -29,7 +30,7 @@ TEST_DATABASE_URL = "sqlite:///./test.db"
 def test_engine():
     """Create a test database engine (SQLite file, shared across session)."""
     engine = create_engine(TEST_DATABASE_URL, echo=False)
-    SQLModel.metadata.create_all(engine)
+    DictaBase.metadata.create_all(engine)
     yield engine
     # Cleanup
     engine.dispose()
@@ -41,8 +42,8 @@ def test_engine():
 def db_session(test_engine):
     """Provide a clean database session for each test."""
     # Recreate all tables for isolation
-    SQLModel.metadata.drop_all(test_engine)
-    SQLModel.metadata.create_all(test_engine)
+    DictaBase.metadata.drop_all(test_engine)
+    DictaBase.metadata.create_all(test_engine)
     session = Session(test_engine)
     yield session
     session.close()
@@ -59,8 +60,8 @@ def client(test_engine, tmp_path):
     db_module.engine = test_engine
 
     # Recreate tables
-    SQLModel.metadata.drop_all(test_engine)
-    SQLModel.metadata.create_all(test_engine)
+    DictaBase.metadata.drop_all(test_engine)
+    DictaBase.metadata.create_all(test_engine)
 
     # Create required directories
     data_dir = tmp_path / "data"

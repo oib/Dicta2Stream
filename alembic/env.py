@@ -9,7 +9,7 @@ from alembic import context
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 
 # Import your SQLAlchemy models and engine
-from src.backend.models import SQLModel
+from src.backend.models import DictaBase
 from src.backend.database import engine
 
 # this is the Alembic Config object, which provides
@@ -24,8 +24,8 @@ if config.config_file_name is not None:
 # Import all your SQLModel models here so that Alembic can detect them
 from src.backend.models import User, DBSession
 
-# Set the target metadata to SQLModel.metadata
-target_metadata = SQLModel.metadata
+# Set the target metadata to DictaBase.metadata
+target_metadata = DictaBase.metadata
 
 def run_migrations_offline() -> None:
     """Run migrations in 'offline' mode."""

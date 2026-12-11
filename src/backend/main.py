@@ -12,8 +12,8 @@ import traceback
 import shutil
 import mimetypes
 from typing import Optional
-from .models import User, UploadLog, UserQuota, get_user_by_uid
-from sqlmodel import Session, select, SQLModel
+from .models import User, UploadLog, UserQuota, DictaBase, get_user_by_uid
+from sqlmodel import Session, select
 from .database import get_db, engine
 from .log import log_violation
 import secrets
@@ -26,7 +26,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # Ensure all tables exist at startup
-SQLModel.metadata.create_all(engine)
+DictaBase.metadata.create_all(engine)
 
 ADMIN_SECRET = os.getenv("ADMIN_SECRET")
 

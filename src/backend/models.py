@@ -1,11 +1,20 @@
 # models.py — UploadLog table (SQLModel) and related models
 
 from sqlmodel import SQLModel, Field, Session, select
+from sqlalchemy import MetaData
+from sqlalchemy.orm import registry
 from typing import Optional
 from datetime import datetime, timezone
 from .database import engine
 
-class User(SQLModel, table=True):
+dicta_registry = registry(metadata=MetaData())
+
+
+class DictaBase(SQLModel, registry=dicta_registry):
+    pass
+
+
+class User(DictaBase, table=True):
     token_created: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     email: str = Field(primary_key=True)
     username: str = Field(unique=True, index=True)
@@ -14,12 +23,12 @@ class User(SQLModel, table=True):
     ip: str = Field(default="")
 
 
-class UserQuota(SQLModel, table=True):
+class UserQuota(DictaBase, table=True):
     uid: str = Field(primary_key=True)
     storage_bytes: int = 0
 
 
-class UploadLog(SQLModel, table=True):
+class UploadLog(DictaBase, table=True):
     id: Optional[int] = Field(default=None, primary_key=True)
     uid: str
     ip: str
@@ -29,7 +38,7 @@ class UploadLog(SQLModel, table=True):
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 
-class DBSession(SQLModel, table=True):
+class DBSession(DictaBase, table=True):
     token: str = Field(primary_key=True)
     uid: str = Field(foreign_key="user.email")  # This references User.email (primary key)
     ip_address: str
@@ -40,7 +49,7 @@ class DBSession(SQLModel, table=True):
     last_activity: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 
-class PublicStream(SQLModel, table=True):
+class PublicStream(DictaBase, table=True):
     """Stores public stream metadata for all users"""
     uid: str = Field(primary_key=True)
     username: Optional[str] = Field(default=None, index=True)
